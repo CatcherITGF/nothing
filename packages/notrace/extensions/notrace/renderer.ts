@@ -194,43 +194,70 @@ function shell(title: string, body: string, script = ""): string {
       backdrop-filter: blur(10px);
     }
     .hero { padding: 28px; margin-bottom: 24px; }
-    .hero-top {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 16px;
-      align-items: start;
+    .hero-split {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
     }
-    .brand { margin-bottom: 10px; }
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-session {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      font-size: 0.98rem;
+      width: 100%;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-size: 0.80rem;
+    }
     .brand-link {
       display: inline-flex;
-      align-items: flex-start;
+      align-items: center;
       text-decoration: none;
     }
     .wordmark {
-      width: 340px;
-      height: 112px;
+      width: 357px;
+      height: 118px;
       display: block;
       overflow: visible;
     }
-    .subtitle { margin: 10px 0 0; color: var(--muted); }
-    .session-subtitle {
+    .session-id-chip {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .session-id-chip {
-      display: inline-flex;
-      align-items: center;
+      justify-content: space-between;
       gap: 8px;
+      width: 100%;
       max-width: 100%;
-      padding: 6px 8px 6px 10px;
+      padding: 6px 8px 6px 14px;
       border: 1px solid var(--border);
       border-radius: 999px;
       background: rgba(0,0,0,0.18);
       color: var(--text);
       font-family: "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 0.80rem;
       word-break: break-all;
     }
     .copy-btn {
@@ -439,9 +466,10 @@ function shell(title: string, body: string, script = ""): string {
     @media (max-width: 760px) {
       .container { padding: 20px 14px 48px; }
       .hero { padding: 20px; }
-      .hero-top { grid-template-columns: 1fr; }
-      .meta { justify-content: flex-start; margin-top: 8px; }
-      .wordmark { width: 280px; height: 92px; }
+      .hero-split { gap: 16px; flex-direction: column; align-items: flex-start; }
+      .hero-right { align-items: flex-start; width: 100%; }
+      .hero-session { justify-content: flex-start; flex-wrap: wrap; }
+      .hero-meta { flex-direction: column; gap: 8px; justify-content: flex-start; }
       th:nth-child(5), td:nth-child(5) { display: none; }
       .event summary { align-items: flex-start; }
     }
@@ -604,13 +632,17 @@ export function generateDashboardHtml(sessions: any[], options: any = {}): strin
   const homeHref = options?.indexHref || "index.html";
   const body = `<div class="container">
     <section class="hero">
-      <div class="hero-top">
-        <div>
-          <div class="brand"><a class="brand-link" href="${escapeHtml(homeHref)}">${wordmarkSvg()}</a><p class="subtitle">Retrospective index. Repo-local session evidence.</p></div>
-        </div>
-        <div class="meta">
-          <span class="pill">${escapeHtml(repositoryName)}</span>
-          <span class="pill">${sessions.length} sessions</span>
+      <div class="hero-split">
+        <a class="brand-link" href="${escapeHtml(homeHref)}">${wordmarkSvg()}</a>
+        <div class="hero-right">
+          <div class="hero-meta">
+            <span class="hero-pill">${escapeHtml(repositoryName)}</span>
+            <span class="hero-pill">${sessions.length} sessions</span>
+          </div>
+          <div class="hero-session">
+            <strong style="color: var(--text); font-weight: 500;">Retrospective index</strong>
+            <span style="color: var(--muted);">Repo-local session evidence.</span>
+          </div>
         </div>
       </div>
       <div class="metrics">
@@ -644,14 +676,17 @@ export function generateHtmlReport(data: any): string {
   const task = data.task;
   const body = `<div class="container">
     <section class="hero">
-      <div class="hero-top">
-        <div>
-          <div class="brand"><a class="brand-link" href="${escapeHtml(indexHref)}" onclick="if (window.history.length > 1) { window.history.back(); return false; }">${wordmarkSvg()}</a><p class="subtitle session-subtitle"><span>Session retrospective</span><span class="session-id-chip"><span>${escapeHtml(data.traceId)}</span>${copyButton(String(data.traceId || ""), "session ID")}</span></p></div>
-        </div>
-        <div class="meta">
-          <span class="pill">${escapeHtml(resolveRepoName(data))}</span>
-          <span class="pill">Started ${formatDateLong(data.session?.startedAt)}</span>
-          <span class="pill">Mode: ${escapeHtml(data.captureMode || "full")}</span>
+      <div class="hero-split">
+        <a class="brand-link" href="${escapeHtml(indexHref)}" onclick="if (window.history.length > 1) { window.history.back(); return false; }">${wordmarkSvg()}</a>
+        <div class="hero-right">
+          <div class="hero-meta">
+            <span class="hero-pill">${escapeHtml(resolveRepoName(data))}</span>
+            <span class="hero-pill">${formatDateLong(data.session?.startedAt)}</span>
+            <span class="hero-pill">Mode: ${escapeHtml(data.captureMode || "full")}</span>
+          </div>
+          <div class="hero-session">
+            <span class="session-id-chip"><span>${escapeHtml(data.traceId)}</span>${copyButton(String(data.traceId || ""), "session ID")}</span>
+          </div>
         </div>
       </div>
       <div class="metrics">
