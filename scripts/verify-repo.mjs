@@ -177,7 +177,7 @@ function verifyPackageManifests() {
     assert(JSON.stringify(pkg.pi) === JSON.stringify(piManifest), `${file} declares expected pi resources`);
   }
 
-  const nosearchSource = readFileSync(path.join(root, "packages/nosearch/extensions/nosearch.ts"), "utf8");
+  const nosearchSource = readFileSync(path.join(root, "packages/nosearch/extensions/nosearch/index.ts"), "utf8");
   assert(nosearchSource.includes('path.basename(moduleDir) === "dist"'), "nosearch resolves package root when loaded from dist");
 }
 

@@ -460,10 +460,10 @@ build_local_packages() {
   local pkg output
   local outputs=(
     "antigravity:dist/antigravity/index.js"
-    "nofooter:dist/nofooter.js"
+    "nofooter:dist/nofooter/index.js"
     "noleaks:dist/noleaks/index.js"
-    "noheadroom:dist/index.js"
-    "nosearch:dist/nosearch.js"
+    "noheadroom:dist/noheadroom/index.js"
+    "nosearch:dist/nosearch/index.js"
     "notrace:dist/notrace/index.js"
   )
 

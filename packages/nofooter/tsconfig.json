@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["extensions/nofooter.ts"]
+  "include": ["extensions/nofooter/index.ts"]
 }

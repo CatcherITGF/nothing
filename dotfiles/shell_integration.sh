@@ -261,7 +261,6 @@ EOF
     local repo_dir
     repo_dir="$(ensure_ponytail_cache)" || return 0
     EXTRA_EXTENSIONS+=("--extension" "$repo_dir")
-    add_skill "$repo_dir/skills"
     export PONYTAIL_DEFAULT_MODE="${PONYTAIL_DEFAULT_MODE:-full}"
     export NOTHING_PONYTAIL="1"
   }

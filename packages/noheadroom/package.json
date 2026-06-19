@@ -2,7 +2,7 @@
   "name": "@raquezha/noheadroom",
   "version": "0.2.2",
   "description": "Personal Headroom compression bridge for Pi with Docker-first defaults and Pi tool-name adaptation",
-  "main": "dist/index.js",
+  "main": "dist/noheadroom/index.js",
   "type": "module",
   "scripts": {
     "build": "tsc",
@@ -33,7 +33,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "types": "dist/index.d.ts",
+  "types": "dist/noheadroom/index.d.ts",
   "files": [
     "dist",
     "extensions",

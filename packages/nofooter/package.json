@@ -2,7 +2,7 @@
   "name": "@raquezha/nofooter",
   "version": "0.0.4",
   "description": "Powerline-style CLI footer theme and branch editor for the Pi Coding Agent",
-  "main": "dist/nofooter.js",
+  "main": "dist/nofooter/index.js",
   "type": "module",
   "scripts": {
     "build": "tsc",
@@ -28,7 +28,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "types": "dist/nofooter.d.ts",
+  "types": "dist/nofooter/index.d.ts",
   "pi": {
     "extensions": [
       "extensions"
